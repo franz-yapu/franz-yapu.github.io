@@ -1,234 +1,464 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" data-lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Franz Jhonny Yapu Mamani - Full Stack Engineer. TypeScript, Angular, Node.js and AI-assisted development.">
-<title>Franz Yapu — Full Stack</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="description" content="Franz Jhonny Yapu Mamani — Full Stack Engineer. TypeScript, Angular, Node.js, AI-assisted development.">
+<meta property="og:title" content="Franz Yapu — Full Stack Engineer">
+<meta property="og:description" content="Full Stack Engineer · 7+ años en producción · TypeScript, Angular, Node.js, IA.">
+<title>Franz Yapu — Full Stack Engineer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ground:#EEF1F3;
-    --panel:#F8FAFB;
-    --ink:#101820;
-    --ink-soft:#4A5661;
-    --line:#D3DADF;
-    --accent:#0E6E6B;
-    --accent-soft:#D8E8E6;
+    --ink:#0B1120;
+    --ink-soft:#475569;
+    --line:#E2E8F0;
+    --accent:#0EA5E9;
+    --accent-soft:#E0F2FE;
+    --ground:#FFFFFF;
+    --panel:#F8FAFC;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --ground:#0D1216;
-      --panel:#141B21;
-      --ink:#E7EDF1;
-      --ink-soft:#9FAEB9;
-      --line:#26313A;
-      --accent:#4FC3BC;
-      --accent-soft:#16302F;
+      --ink:#F8FAFC;
+      --ink-soft:#94A3B8;
+      --line:#1E293B;
+      --accent:#22D3EE;
+      --accent-soft:#064E3B;
+      --ground:#020617;
+      --panel:#0B1120;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"]{
-    --ground:#0D1216;
-    --panel:#141B21;
-    --ink:#E7EDF1;
-    --ink-soft:#9FAEB9;
-    --line:#26313A;
-    --accent:#4FC3BC;
-    --accent-soft:#16302F;
+    --ink:#F8FAFC;
+    --ink-soft:#94A3B8;
+    --line:#1E293B;
+    --accent:#22D3EE;
+    --accent-soft:#064E3B;
+    --ground:#020617;
+    --panel:#0B1120;
     color-scheme: dark;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
     background:var(--ground);
     color:var(--ink);
     font-family:"Source Serif 4",Georgia,serif;
     font-size:17px;
-    line-height:1.55;
-    padding-inline:20px;
-    padding-block:0;
+    line-height:1.7;
+    margin:0;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:52px;padding-block:56px 72px}
-  h1,h2,h3,.mono{font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
-  .mono,.label{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
-  .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
-
-  header{display:flex;flex-direction:column;gap:18px}
-  h1{font-size:clamp(34px,6vw,52px);line-height:1.02;margin:0;letter-spacing:-.02em;text-wrap:balance}
-  .role{font-size:clamp(17px,2.4vw,20px);color:var(--ink-soft);margin:0;max-width:60ch}
-  .thesis{font-size:clamp(19px,2.8vw,23px);margin:0;max-width:56ch;border-left:3px solid var(--accent);padding-left:18px}
-  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--ink-soft);font-family:"JetBrains Mono",monospace}
-  .meta a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-  .meta a:hover{border-color:var(--accent)}
-
-  section{display:flex;flex-direction:column;gap:20px}
-  h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--ink-soft);
-     border-top:1px solid var(--line);padding-top:14px;font-weight:600}
-  p{margin:0;max-width:66ch}
-  .lead{font-size:18px}
-
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-  .stat{background:var(--panel);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
-  .stat b{font-family:"Archivo",sans-serif;font-size:26px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-  .stat span{font-size:12px;color:var(--ink-soft);font-family:"JetBrains Mono",monospace;line-height:1.35}
-
-  .work{display:flex;flex-direction:column;gap:26px}
-  article{display:grid;grid-template-columns:130px 1fr;gap:24px;align-items:start}
-  article .when{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-soft);padding-top:5px;line-height:1.5}
-  article h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
-  article p+p{margin-top:10px}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .tag{font-family:"JetBrains Mono",monospace;font-size:11px;padding:3px 8px;background:var(--accent-soft);color:var(--accent);border-radius:2px}
-
-  .rows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-  .row{display:grid;grid-template-columns:190px 1fr;gap:20px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .row dt{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-soft);margin:0;padding-top:3px}
-  .row dd{margin:0;font-size:16px}
-
-  .deploy{display:flex;flex-wrap:wrap;gap:10px}
-  .place{font-family:"JetBrains Mono",monospace;font-size:12px;border:1px solid var(--line);padding:5px 10px;background:var(--panel)}
-
-  ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:66ch}
-  li::marker{color:var(--accent)}
-  .note{font-size:14px;color:var(--ink-soft);max-width:66ch}
-  footer{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-direction:column;gap:10px}
-  .contact{font-family:"JetBrains Mono",monospace;font-size:14px;display:flex;flex-direction:column;gap:6px}
-  .contact span{color:var(--ink-soft)}
-  @media (max-width:560px){
-    article{grid-template-columns:1fr;gap:8px}
-    .row{grid-template-columns:1fr;gap:4px}
+  h1,h2,h3,.font-display{font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+  .font-mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+  section{padding:120px 0}
+  section > h2{scroll-margin-top:100px}
+  .label{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:700;font-family:"JetBrains Mono",monospace}
+  h1{font-size:clamp(52px,10vw,80px);line-height:1.0;letter-spacing:-.05em;margin:0 0 16px}
+  h2{font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin:0 0 12px}
+  h3{font-size:20px;margin:0 0 10px;letter-spacing:-.01em;font-weight:600}
+  p{margin:0 0 18px;max-width:66ch}
+  .lead{font-size:24px}
+  .num{font-family:"Archivo",sans-serif;font-size:56px;font-weight:700;color:var(--line);line-height:1}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+  a:hover{border-color:var(--accent);color:var(--accent)}
+  .nav a{text-decoration:none;border:none;padding:7px 14px;border-radius:8px;color:var(--ink-soft);font-family:"JetBrains Mono",monospace;font-size:12px;transition:transform 150ms var(--ease-out), background 150ms var(--ease-out), color 150ms var(--ease-out)}
+  .nav a:hover{background:var(--panel);color:var(--accent);transform:translateY(-1px)}
+  .nav a.active{color:var(--accent);background:var(--accent-soft)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"Archivo",sans-serif;font-weight:600;font-size:14.5px;
+    padding:13px 22px;border-radius:10px;border:1px solid var(--line);text-decoration:none;
+    transition:transform 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), background 150ms var(--ease-out)
+  }
+  .btn:active{transform:scale(0.97)}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn-primary:hover{opacity:0.92}
+  .btn-outline{background:transparent;color:var(--ink)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+  .tag{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;
+    padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);
+    transition:transform 150ms var(--ease-out), border-color 150ms var(--ease-out)
+  }
+  .tag:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+  .tag-private{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:14px;
+    transition:border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 200ms var(--ease-out)
+  }
+  .card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 20px 40px -8px rgba(0,0,0,.05)}
+  .card-thumb{width:100%;height:150px;border-radius:10px;background:linear-gradient(135deg,var(--line),var(--panel));display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700}
+  .card h3{font-size:17px}
+  .card p{font-size:14px;color:var(--ink-soft);margin:0;max-width:none}
+  .card .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+  .card a.btn{margin-top:auto;font-size:12.5px;padding:9px 14px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:5px}
+  .stat b{font-family:"Archivo",sans-serif;font-size:30px;font-weight:700;letter-spacing:-.02em}
+  .stat span{font-size:11.5px;color:var(--ink-soft);font-family:"JetBrains Mono",monospace}
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:210px 1fr;gap:18px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .row dt{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-soft);margin:0;padding-top:5px}
+  .row dd{margin:0;font-size:15.5px}
+  .stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px}
+  footer{border-top:1px solid var(--line);padding:64px 0;display:flex;flex-direction:column;gap:20px}
+  .topbar{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:16px 0}
+  .lang-btn{
+    display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    padding:8px 13px;font-family:"JetBrains Mono",monospace;font-size:11.5px;cursor:pointer;border-radius:7px;
+    transition:transform 150ms var(--ease-out), border-color 150ms var(--ease-out)
+  }
+  .lang-btn:active{transform:scale(0.97)}
+  .lang-btn:hover{border-color:var(--accent)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ink-soft)}
+  [data-lang="en"] .dot{background:var(--accent)}
+  [data-lang="es"] .only-en,[data-lang="en"] .only-es{display:none}
+  .avatar{width:140px;height:140px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-family:"JetBrains Mono",monospace;font-weight:700;font-size:32px;flex-shrink:0;object-fit:cover;overflow:hidden}
+  .hero-badge{display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;margin-bottom:20px}
+  .tutor-card{border-left:3px solid var(--accent);background:var(--accent-soft)}
+  .tutor-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media (min-width:768px){
+    .tutor-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  .tutor-item{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .tutor-item h4{font-size:14px;margin:0;font-family:"Archivo",sans-serif;letter-spacing:-.01em;font-weight:600}
+  .tutor-item p{font-size:13.5px;color:var(--ink-soft);margin:0;max-width:none}
+  .nav{position:sticky;top:0;background:var(--ground);border-bottom:1px solid var(--line);z-index:50;padding:13px 0}
+  .nav-inner{max-width:1100px;margin:0 auto;padding:0 32px;display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+  .project-item{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px;
+    margin-bottom:14px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    transition:border-color 180ms var(--ease-out)
+  }
+  .project-item:hover{border-color:var(--accent)}
+  .project-item h3{font-size:17px;margin:0}
+  .project-item p{font-size:14px;color:var(--ink-soft);margin:0;max-width:none}
+  .project-item .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+  .section-head{display:flex;flex-direction:column;gap:8px;margin-bottom:44px}
+  .section-head h2{margin:0}
+  .section-head p{margin:0;color:var(--ink-soft);max-width:none}
+  .rule{width:40px;height:2px;background:var(--accent);margin:16px 0 0}
+  .sep{display:flex;align-items:center;gap:12px;margin:40px 0}
+  .sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sep span{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-soft);letter-spacing:.1em}
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration:0.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:0.01ms !important;
+      scroll-behavior:auto !important;
+    }
+  }
+  @media (hover: hover) and (pointer: fine){
+    .btn:hover{transform:translateY(-1px)}
+  }
+  @media (max-width:640px){
+    .row{grid-template-columns:1fr}
+    section{padding:80px 0}
+    .wrap{max-width:100%}
+    .nav-inner{gap:8px}
+    h1{font-size:clamp(36px,8vw,52px)}
+    .avatar{width:100px;height:100px;font-size:24px}
   }
 </style>
 </head>
 <body>
 
+<div class="topbar">
+  <button class="lang-btn" id="langBtn" data-active="es" onclick="toggleLang()" aria-label="Cambiar idioma">
+    <span class="dot"></span>
+    <span class="only-es" data-es="ES" data-en="EN">ES</span>
+    <span class="only-en" data-es="ES" data-en="EN">EN</span>
+  </button>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#tutator" data-es="Tutator" data-en="Tutator">01 Tutator</a>
+    <a href="#proyectos" data-es="Proyectos" data-en="Projects">02 Proyectos</a>
+    <a href="#cv" data-es="CV" data-en="CV">03 CV</a>
+    <a href="#stack" data-es="Stack" data-en="Stack">04 Stack</a>
+    <a href="#formacion" data-es="Formación" data-en="Education">05 Formación</a>
+    <a href="#contacto" data-es="Contacto" data-en="Contact">06 Contacto</a>
+  </div>
+</nav>
 
 <div class="wrap">
-  <header>
-    <p class="label">Full Stack Engineer · El Alto, Bolivia · Remote</p>
-    <h1>Franz Jhonny Yapu Mamani</h1>
-    <p class="role">Seven years building and running web platforms end to end — TypeScript from database to interface, plus the Linux servers they run on. The last year spent building with AI agents and checking what they produce.</p>
-    <p class="thesis">AI accelerates generation. The bottleneck moves to validation — that is where I do my work.</p>
-    <div class="meta">
-      <span>yhonnyyapu@gmail.com</span>
-      <span>+591 611 39545</span>
-      <a href="https://www.linkedin.com/in/franz-jhonny-yapu-mamani-bab89018a" target="_blank" rel="noopener">LinkedIn</a>
-      <span>English B1–B2 · Spanish native</span>
+  <header class="mb-28">
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
+      <div class="flex flex-col gap-6 max-w-2xl">
+        <div class="inline-block mb-4">
+          <span class="hero-badge" data-es="Full Stack Engineer · Remote" data-en="Full Stack Engineer · Remote">Full Stack Engineer · Remote</span>
+        </div>
+        <div class="flex items-center gap-5">
+          <div class="avatar" data-es="FJ" data-en="FJ">FJ</div>
+          <h1 data-es="Franz Jhonny Yapu Mamani" data-en="Franz Jhonny Yapu Mamani">Franz Jhonny Yapu Mamani</h1>
+        </div>
+        <div class="rule"></div>
+        <p class="lead"
+          data-es="Siete años construyendo y operando plataformas web de punta a punta — TypeScript desde la base de datos hasta la interfaz, y los servidores Linux donde corren. Últimos siete años en Tutator (empresa con sede en Panamá), desarrollando aplicaciones para América Latina, Europa, África y Medio Oriente."
+          data-en="Seven years building and running web platforms end to end — TypeScript from database to interface, plus the Linux servers they run on. Last seven years at Tutator (Panama-based company), building apps for Latin America, Europe, Africa and the Middle East."
+        >Siete años construyendo y operando plataformas web de punta a punta — TypeScript desde la base de datos hasta la interfaz, y los servidores Linux donde corren. Últimos siete años en Tutator (empresa con sede en Panamá), desarrollando aplicaciones para América Latina, Europa, África y Medio Oriente.</p>
+        <p class="mt-2 text-lg" style="border-left:3px solid var(--accent);padding-left:18px"
+          data-es="La IA acelera la generación. El cuello de botella se traslada a la validación — ahí es donde trabajo yo."
+          data-en="AI accelerates generation. The bottleneck moves to validation — that is where I do my work."
+        >La IA acelera la generación. El cuello de botella se traslada a la validación — ahí es donde trabajo yo.</p>
+        <div class="mt-10 flex flex-wrap gap-5 items-center">
+          <span class="font-mono text-xs text-ink-soft" data-es="yhonnyyapu@gmail.com" data-en="yhonnyyapu@gmail.com">yhonnyyapu@gmail.com</span>
+          <span class="font-mono text-xs text-ink-soft" data-es="+591 611 39545" data-en="+591 611 39545">+591 611 39545</span>
+          <a href="https://www.linkedin.com/in/franz-jhonny-yapu-mamani-bab89018a" target="_blank" rel="noopener"
+            data-es="LinkedIn" data-en="LinkedIn" class="font-mono text-xs">LinkedIn</a>
+          <span class="font-mono text-xs text-ink-soft"
+            data-es="Español nativo · Inglés B1–B2" data-en="Spanish native · English B1–B2">Español nativo · Inglés B1–B2</span>
+        </div>
+      </div>
     </div>
   </header>
 
-  <section>
-    <div class="stats">
-      <div class="stat"><b>7+</b><span>years in production</span></div>
-      <div class="stat"><b>30+</b><span>web apps shipped</span></div>
-      <div class="stat"><b>15+</b><span>Angular apps, v9 → v19</span></div>
-      <div class="stat"><b>6</b><span>years remote for a Panama-based company</span></div>
+  <section id="tutator">
+    <div class="section-head">
+      <h2 class="mb-10" data-es="Tutator — últimos 7 años" data-en="Tutator — last 7 years">Tutator — últimos 7 años</h2>
     </div>
-  </section>
+    <div class="tutor-grid">
+      <div class="tutor-item">
+        <h4 data-es="Empresa privada, código privado" data-en="Private company, private code">Empresa privada, código privado</h4>
+        <p data-es="Durante siete años trabajé como Desarrollador Full Stack en Tutator, empresa con sede en Panamá. Los repositorios son privados y no pueden enlazarse públicamente, pero los proyectos se describen más abajo y puedo recorrer arquitectura y decisiones en una entrevista." data-en="For seven years I worked as Full Stack Developer at Tutator, a Panama-based company. Repositories are private and cannot be linked publicly, but projects are described below and I can walk through architecture and decisions in an interview."></p>
+      </div>
+      <div class="tutor-item stat">
+        <b data-es="2020–2026" data-en="2020–2026">2020–2026</b><span data-es="Tutator Development Corporation" data-en="Tutator Development Corporation">Tutator Development Corporation</span>
+      </div>
+      <div class="tutor-item">
+        <h4 data-es="Alcance global" data-en="Global reach">Alcance global</h4>
+        <p data-es="Plataformas desplegadas en Bolivia, México, Nicaragua, Francia, Burkina Faso, Arabia Saudita y otros países de América Latina, Europa y África." data-en="Platforms deployed in Bolivia, Mexico, Nicaragua, France, Burkina Faso, Saudi Arabia and other countries in Latin America, Europe and Africa."></p>
+      </div>
+    </div>
 
-  <section>
-    <h2>How I work with AI</h2>
-    <p class="lead">Coding agents are part of my daily workflow, not an experiment. What makes them safe to use is the review layer around them.</p>
-    <ul>
-      <li><b>Tooling.</b> Claude Code every day, with my own skills, prompt templates and context handoffs between sessions. MCP servers connect the agents to real systems — task tracker, repositories, databases — so they work from facts instead of guesses.</li>
-      <li><b>In product.</b> Claude SDK integrated into applications: multi-step agents with typed tools, OCR and transcription, under a redaction policy that strips personal data before anything leaves the system.</li>
-      <li><b>Validation.</b> Generated code and documentation are checked against the actual repository before they are merged. An agent once created task dependencies that did not exist; catching it before it blocked the team is the reason every workflow I build has explicit checkpoints and automated tests.</li>
-      <li><b>Transfer.</b> I documented that workflow and trained new team members on it, including someone starting from zero.</li>
+    <h2 class="mt-24 mb-6" data-es="Experiencia en Tutator" data-en="Experience at Tutator">Experiencia en Tutator</h2>
+    <p class="mb-6 max-w-xl text-ink-soft"
+      data-es="Durante casi seis años (octubre 2020 – septiembre 2026) trabajé como contratista independiente para Tutator Development Corporation como Software Developer. Mis responsabilidades principales incluyeron:"
+      data-en="For nearly six years (October 2020 – September 2026) I worked as an independent contractor for Tutator Development Corporation as a Software Developer. My primary responsibilities included:"
+    >Durante casi seis años (octubre 2020 – septiembre 2026) trabajé como contratista independiente para Tutator Development Corporation como Software Developer. Mis responsabilidades principales incluyeron:</p>
+    <ul class="list-disc pl-7 mb-10 space-y-4 max-w-xl text-ink-soft">
+      <li data-es="Analizar requisitos y diseñar, desarrollar, probar y documentar soluciones de software usando TypeScript, JavaScript, Node.js, Fastify, Angular, React, PostgreSQL y MariaDB." data-en="Analyzing requirements and designing, developing, testing, and documenting software solutions using TypeScript, JavaScript, Node.js, Fastify, Angular, React, PostgreSQL, and MariaDB."></li>
+      <li data-es="Desarrollar APIs REST y servicios WebSocket, soluciones de base de datos con Prisma, PostgreSQL y MariaDB, e implementar autenticación y autorización con JWT y RBAC/Casbin." data-en="Developing REST APIs and WebSocket services, database solutions using Prisma, PostgreSQL, and MariaDB, and implementing authentication and authorization using JWT and RBAC/Casbin."></li>
+      <li data-es="Desarrollar aplicaciones web modernas con Angular y React, incluyendo interfaces responsivas, RxJS, Tailwind CSS, PrimeNG y funcionalidad offline-first con IndexedDB/Dexie y sincronización de datos." data-en="Developing modern web applications using Angular and React, including responsive interfaces, RxJS, Tailwind CSS, PrimeNG, and offline-first functionality with IndexedDB/Dexie and data synchronization."></li>
+      <li data-es="Integrar servicios de terceros e implementar funcionalidades de negocio como reportes, paneles, generación de documentos, firmas electrónicas y funcionalidad multilingüe." data-en="Integrating third-party services and implementing business features such as reporting, dashboards, document generation, electronic signatures, and multilingual functionality."></li>
+      <li data-es="Aplicar prácticas de desarrollo de software asistido por IA, incluyendo el uso de herramientas como Claude Code, para generación de código, refactorización, documentación y desarrollo de pruebas, manteniendo estándares de calidad e ingeniería de software." data-en="Applying AI-assisted software development practices, including the use of tools such as Claude Code, for code generation, refactoring, documentation, and test development, while maintaining software quality and engineering standards."></li>
+      <li data-es="Realizar pruebas, solución de problemas, mejoras de seguridad y mantenimiento continuo para garantizar confiabilidad, mantenibilidad y calidad de las aplicaciones." data-en="Performing testing, troubleshooting, security improvements, and continuous maintenance to ensure application reliability, maintainability, and quality."></li>
     </ul>
-  </section>
 
-  <section>
-    <h2>Selected work</h2>
-    <div class="work">
-      <article>
-        <div class="when">2026<br>Tutator</div>
-        <div>
-          <h3>Casper</h3>
-          <p>The first project in the organization built almost entirely with AI agents, on top of an internal core of skills and workflows. The task is defined, the agent resolves it, the team supervises and validates the result. I worked on the product itself and on the practices that made the workflow repeatable for others.</p>
-          <div class="tags"><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">agent workflows</span><span class="tag">code review</span></div>
-        </div>
-      </article>
-
-      <article>
-        <div class="when">2020–2026<br>Tutator</div>
-        <div>
-          <h3>Offline-first field platforms</h3>
-          <p>Web and mobile applications for social programs, deployed where electricity and connectivity are partial. Local mutation queue and file store, background synchronization and conflict resolution, so field teams keep working through outages and the data reconciles when the link returns.</p>
-          <p>Multi-language throughout — Spanish, English, French, Portuguese and Arabic, including a right-to-left interface.</p>
-          <div class="tags"><span class="tag">Angular</span><span class="tag">PWA + SSR</span><span class="tag">Fastify</span><span class="tag">PostgreSQL</span><span class="tag">i18n / RTL</span></div>
-        </div>
-      </article>
-
-      <article>
-        <div class="when">2020–2026<br>Tutator</div>
-        <div>
-          <h3>Platform backend and infrastructure</h3>
-          <p>REST services with Fastify and NestJS over Prisma and PostgreSQL, real-time embeddable widgets with Socket.io, and asynchronous queues on BullMQ and Redis for OCR, antivirus scanning and reporting. Authentication with JWT and passkeys, role-based authorization with Casbin, anonymization of personal data.</p>
-          <p>I also ran the servers: Linux VPS configured from scratch with Docker, Nginx, PM2 and PgBouncer, CI on GitHub Actions, observability with Sentry and OpenTelemetry.</p>
-          <div class="tags"><span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">Redis / BullMQ</span><span class="tag">Docker</span><span class="tag">Sentry</span></div>
-        </div>
-      </article>
-
-      <article>
-        <div class="when">2017–2018<br>Public sector</div>
-        <div>
-          <h3>Volar Alto Sin Violencia</h3>
-          <p>Mobile application for violence prevention, published on Google Play for a municipal program in El Alto. Delivered alongside an institutional web platform, an inventory control system and a petty-cash system — analysis, design and implementation, working directly with the people who would use them.</p>
-          <div class="tags"><span class="tag">Ionic</span><span class="tag">Android</span><span class="tag">requirements</span></div>
-        </div>
-      </article>
+    <div class="space-y-18">
+      <div class="project-item">
+        <h3 data-es="Casper — plataforma con agentes de IA" data-en="Casper — AI-agent platform">Casper — plataforma con agentes de IA</h3>
+        <p data-es="El primer proyecto de la organización construido casienteramente con agentes de IA, sobre un núcleo interno de skills y flujos de trabajo. La tarea se define, el agente la resuelve, el equipo supervisa y valida." data-en="The first project in the organization built almost entirely with AI agents, on top of an internal core of skills and workflows. The task is defined, the agent resolves it, the team supervises and validates."></p>
+        <div class="tags"><span class="tag tag-private">Privado</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">agent workflows</span><span class="tag">code review</span></div>
+      </div>
+      <div class="project-item">
+        <h3 data-es="Plataformas de campo offline-first" data-en="Offline-first field platforms">Plataformas de campo offline-first</h3>
+        <p data-es="Web y móvil para programas sociales donde la electricidad y conectividad son parciales. Cola local, sincronización en segundo plano y resolución de conflictos." data-en="Web and mobile for social programs where electricity and connectivity are partial. Local queue, background sync and conflict resolution."></p>
+        <p class="mt-2" data-es="Multidioma: español, inglés, francés, portugués y árabe, con interfaz derecha a izquierda." data-en="Multi-language: Spanish, English, French, Portuguese and Arabic, with right-to-left interface."></p>
+        <div class="tags"><span class="tag tag-private">Privado</span><span class="tag">Angular</span><span class="tag">PWA + SSR</span><span class="tag">Fastify</span><span class="tag">PostgreSQL</span><span class="tag">i18n / RTL</span></div>
+      </div>
+      <div class="project-item">
+        <h3 data-es="Backend de plataforma e infraestructura" data-en="Platform backend and infrastructure">Backend de plataforma e infraestructura</h3>
+        <p data-es="REST con Fastify y NestJS sobre Prisma y PostgreSQL, widgets en tiempo real con Socket.io, colas con BullMQ y Redis. Autenticación JWT y passkeys, RBAC con Casbin, anonimización de datos." data-en="REST with Fastify and NestJS over Prisma and PostgreSQL, real-time widgets with Socket.io, queues with BullMQ and Redis. JWT and passkeys auth, RBAC with Casbin, data anonymization."></p>
+        <p class="mt-2" data-es="Linux VPS desde cero con Docker, Nginx, PM2, PgBouncer. CI en GitHub Actions, observabilidad con Sentry y OpenTelemetry." data-en="Linux VPS from scratch with Docker, Nginx, PM2, PgBouncer. CI on GitHub Actions, observability with Sentry and OpenTelemetry."></p>
+        <div class="tags"><span class="tag tag-private">Privado</span><span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">Redis / BullMQ</span><span class="tag">Docker</span><span class="tag">Sentry</span></div>
+      </div>
     </div>
-    <p class="note">Professional code lives in the organization's private repositories, so the projects above are described rather than linked. Happy to walk through architecture, trade-offs and decisions in a call.</p>
+
+    <p class="mt-16 text-sm text-ink-soft max-w-xl"
+      data-es="El código profesional de Tutator vive en repositorios privados de la organización, por eso los proyectos anteriores se describen en lugar de enlazarse. Estoy disponible para recorrer arquitectura, trade-offs y decisiones en una llamada."
+      data-en="Professional code from Tutator lives in the organization's private repositories, so the projects above are described rather than linked. Happy to walk through architecture, trade-offs and decisions in a call."
+    >El código profesional de Tutator vive en repositorios privados de la organización, por eso los proyectos anteriores se describen en lugar de enlazarse. Estoy disponible para recorrer arquitectura, trade-offs y decisiones en una llamada.</p>
   </section>
 
-  <section>
-    <h2>Where the platforms run</h2>
-    <div class="deploy">
-      <span class="place">Bolivia</span>
-      <span class="place">Mexico</span>
-      <span class="place">Nicaragua</span>
-      <span class="place">France</span>
-      <span class="place">Burkina Faso</span>
-      <span class="place">Saudi Arabia</span>
-      <span class="place">+ other deployments in Latin America, Europe and Africa</span>
+  <section id="proyectos">
+    <div class="section-head">
+      <h2 class="mb-6" data-es="Proyectos propios (código público)" data-en="Own projects (public code)">Proyectos propios (código público)</h2>
     </div>
-    <p class="note">Working across these contexts is what pushed the offline-first and localization work: intermittent power, low bandwidth, five languages and a right-to-left script in the same codebase.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="card">
+        <div class="card-thumb" data-es="JobRadar" data-en="JobRadar">JobRadar</div>
+        <h3 data-es="JobRadar" data-en="JobRadar">JobRadar</h3>
+        <p data-es="Evaluación de ofertas de empleo con IA. Arquitectura hexagonal y proveedor de IA intercambiable." data-en="Job offer evaluation with AI. Hexagonal architecture and swappable AI provider."></p>
+        <div class="tags"><span class="tag">NestJS</span><span class="tag">React</span><span class="tag">Terraform</span><span class="tag">SQS</span><span class="tag">Lambda</span></div>
+        <a href="https://github.com/franz-yapu/jobradar" target="_blank" rel="noopener" class="btn btn-outline" data-es="GitHub" data-en="GitHub">GitHub</a>
+      </div>
+      <div class="card">
+        <div class="card-thumb" data-es="Subastas de café" data-en="Coffee auctions">Subastas café</div>
+        <h3 data-es="Subastas de café" data-en="Coffee auctions">Subastas de café</h3>
+        <p data-es="Pujas en tiempo real con control de pujas simultáneas, extensión anti-sniping y montos en Decimal." data-en="Real-time bids with concurrent bid control, anti-sniping extension and Decimal amounts."></p>
+        <div class="tags"><span class="tag">Angular 19</span><span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">Socket.io</span></div>
+        <a href="https://github.com/franz-yapu/subastas-cafe-web" target="_blank" rel="noopener" class="btn btn-outline" data-es="GitHub" data-en="GitHub">GitHub</a>
+      </div>
+      <div class="card">
+        <div class="card-thumb" data-es="bidstream" data-en="bidstream">bidstream</div>
+        <h3 data-es="bidstream" data-en="bidstream">bidstream</h3>
+        <p data-es="Motor de subastas orientado a eventos. Kafka con patrón outbox, consumidores idempotentes y DLQ reprocesable." data-en="Event-oriented auction engine. Kafka with outbox pattern, idempotent consumers and replayable DLQ."></p>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">GraphQL</span><span class="tag">SSE</span></div>
+        <a href="https://github.com/franz-yapu/bidstream" target="_blank" rel="noopener" class="btn btn-outline" data-es="GitHub" data-en="GitHub">GitHub</a>
+      </div>
+      <div class="card">
+        <div class="card-thumb" data-es="SISET" data-en="SISET">SISET</div>
+        <h3 data-es="SISET" data-en="SISET">SISET</h3>
+        <p data-es="Gestión de trámites académicos. Control de acceso por rol, auditoría de escrituras, OpenAPI y pruebas E2E con Playwright." data-en="Academic procedure management. Role-based access control, write auditing, OpenAPI and Playwright E2E tests."></p>
+        <div class="tags"><span class="tag">Express</span><span class="tag">Prisma</span><span class="tag">React</span><span class="tag">Playwright</span></div>
+        <a href="https://github.com/franz-yapu/siset-esfm" target="_blank" rel="noopener" class="btn btn-outline" data-es="GitHub" data-en="GitHub">GitHub</a>
+      </div>
+    </div>
+    <p class="mt-10 text-sm text-ink-soft" data-es="Más repos públicos en github.com/franz-yapu." data-en="More public repos at github.com/franz-yapu.">Más repos públicos en github.com/franz-yapu.</p>
   </section>
 
-  <section>
-    <h2>Stack</h2>
-    <dl class="rows">
-      <div class="row"><dt>Frontend</dt><dd>Angular v9–v19 with TypeScript, NGRX, RxJS, PrimeNG, Tailwind CSS. React 19 and Next.js 16 in 2026 projects. Vue.js and Ionic earlier.</dd></div>
-      <div class="row"><dt>Backend</dt><dd>Node.js with Fastify, NestJS, Express and LoopBack. Prisma, Zod schemas shared across the stack, Socket.io, BullMQ.</dd></div>
-      <div class="row"><dt>Data</dt><dd>PostgreSQL, MySQL, MariaDB, Redis. MongoDB, Supabase and Firebase on specific projects.</dd></div>
-      <div class="row"><dt>Mobile</dt><dd>Flutter — full modules in two production apps. Android and Ionic previously.</dd></div>
-      <div class="row"><dt>Quality</dt><dd>Vitest, Playwright, Testing Library, axe-core for accessibility, Storybook, all running in CI.</dd></div>
-      <div class="row"><dt>Infrastructure</dt><dd>Docker and Compose, Portainer, GitHub Actions, Nginx, PM2, PgBouncer, Linux VPS from scratch. Sentry and OpenTelemetry.</dd></div>
-      <div class="row"><dt>AI</dt><dd>Claude Code, Claude SDK, custom skills, MCP servers, Langfuse for prompt versioning and traces. Also Gemini, Qwen, NotebookLM and Antigravity.</dd></div>
-      <div class="row"><dt>Practice</dt><dd>Scrum for six years, Kanban, ClickUp, pnpm and Turborepo monorepos, peer code review.</dd></div>
-    </dl>
+  <section id="cv">
+    <h2 class="mb-6" data-es="CV para descargar" data-en="Download CV">CV para descargar</h2>
+    <div class="flex justify-center">
+      <div class="card p-8 text-center w-full max-w-md">
+        <h3 data-es="CV completo" data-en="Full CV">CV completo</h3>
+        <p class="text-xs text-ink-soft mb-6" data-es="Experiencia completa" data-en="Full experience">Experiencia completa</p>
+        <a id="cvBtn" href="cv/CV_ES.pdf" class="btn btn-outline w-full" data-es="Descargar CV (ES)" data-en="Download CV (EN)">Descargar CV (ES)</a>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>Education and certification</h2>
-    <dl class="rows">
-      <div class="row"><dt>Systems Engineering</dt><dd>Universidad Pública de El Alto — coursework and thesis defense completed and approved; formal graduation ceremony pending.</dd></div>
-      <div class="row"><dt>Higher Technical Degree</dt><dd>Systems Analysis, Universidad Pública de El Alto, 2018.</dd></div>
-      <div class="row"><dt>Certificates</dt><dd>Claude Code (15 h, 2026) · Angular (35.5 h, 2019) · Node.js (29 h, 2026) · React (46 h, 2026) · Python (36.5 h, 2026) · DevOps with Docker and CI/CD (10 h, 2022) · Scrum Master and Product Owner (18 h, 2026). All Udemy, verifiable by certificate number.</dd></div>
-      <div class="row"><dt>In progress</dt><dd>QA Automation with Playwright and TypeScript — E2E, API and mobile testing.</dd></div>
-    </dl>
+  <section id="stack">
+    <div class="section-head">
+      <h2 class="mb-6" data-es="Stack" data-en="Stack">Stack</h2>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+      <div class="stack-grid">
+        <div class="tag" data-es="Angular v9–19" data-en="Angular v9–19">Angular v9–19</div><div class="tag" data-es="TypeScript" data-en="TypeScript">TypeScript</div><div class="tag" data-es="React 19" data-en="React 19">React 19</div><div class="tag" data-es="Next.js 16" data-en="Next.js 16">Next.js 16</div><div class="tag" data-es="PrimeNG" data-en="PrimeNG">PrimeNG</div><div class="tag" data-es="Tailwind CSS" data-en="Tailwind CSS">Tailwind CSS</div><div class="tag" data-es="Vue.js" data-en="Vue.js">Vue.js</div><div class="tag" data-es="Ionic" data-en="Ionic">Ionic</div>
+      </div>
+      <div class="stack-grid">
+        <div class="tag" data-es="Fastify" data-en="Fastify">Fastify</div><div class="tag" data-es="NestJS" data-en="NestJS">NestJS</div><div class="tag" data-es="Express" data-en="Express">Express</div><div class="tag" data-es="Prisma" data-en="Prisma">Prisma</div><div class="tag" data-es="Zod" data-en="Zod">Zod</div><div class="tag" data-es="Socket.io" data-en="Socket.io">Socket.io</div><div class="tag" data-es="BullMQ" data-en="BullMQ">BullMQ</div><div class="tag" data-es="LoopBack" data-en="LoopBack">LoopBack</div>
+      </div>
+      <div class="stack-grid">
+        <div class="tag" data-es="PostgreSQL" data-en="PostgreSQL">PostgreSQL</div><div class="tag" data-es="MySQL" data-en="MySQL">MySQL</div><div class="tag" data-es="MariaDB" data-en="MariaDB">MariaDB</div><div class="tag" data-es="Redis" data-en="Redis">Redis</div><div class="tag" data-es="MongoDB" data-en="MongoDB">MongoDB</div><div class="tag" data-es="Supabase" data-en="Supabase">Supabase</div><div class="tag" data-es="Firebase" data-en="Firebase">Firebase</div>
+      </div>
+      <div class="stack-grid">
+        <div class="tag" data-es="Flutter" data-en="Flutter">Flutter</div><div class="tag" data-es="Android" data-en="Android">Android</div><div class="tag" data-es="Docker" data-en="Docker">Docker</div><div class="tag" data-es="Portainer" data-en="Portainer">Portainer</div><div class="tag" data-es="Coolify" data-en="Coolify">Coolify</div><div class="tag" data-es="Cloudflare" data-en="Cloudflare">Cloudflare</div><div class="tag" data-es="GitHub Actions" data-en="GitHub Actions">GitHub Actions</div><div class="tag" data-es="Nginx" data-en="Nginx">Nginx</div><div class="tag" data-es="PM2" data-en="PM2">PM2</div><div class="tag" data-es="PgBouncer" data-en="PgBouncer">PgBouncer</div><div class="tag" data-es="Linux VPS" data-en="Linux VPS">Linux VPS</div><div class="tag" data-es="Sentry" data-en="Sentry">Sentry</div><div class="tag" data-es="OpenTelemetry" data-en="OpenTelemetry">OpenTelemetry</div>
+      </div>
+      <div class="stack-grid">
+        <div class="tag" data-es="Claude Code" data-en="Claude Code">Claude Code</div><div class="tag" data-es="Claude SDK" data-en="Claude SDK">Claude SDK</div><div class="tag" data-es="MCP" data-en="MCP">MCP</div><div class="tag" data-es="Langfuse" data-en="Langfuse">Langfuse</div><div class="tag" data-es="SDD" data-en="SDD">SDD</div><div class="tag" data-es="Open Spec" data-en="Open Spec">Open Spec</div><div class="tag" data-es="Gemini" data-en="Gemini">Gemini</div><div class="tag" data-es="Qwen" data-en="Qwen">Qwen</div>
+      </div>
+      <div class="stack-grid">
+        <div class="tag" data-es="Scrum" data-en="Scrum">Scrum</div><div class="tag" data-es="Kanban" data-en="Kanban">Kanban</div><div class="tag" data-es="ClickUp" data-en="ClickUp">ClickUp</div><div class="tag" data-es="pnpm" data-en="pnpm">pnpm</div><div class="tag" data-es="Turborepo" data-en="Turborepo">Turborepo</div><div class="tag" data-es="Code review" data-en="Code review">Code review</div>
+      </div>
+    </div>
   </section>
 
-  <footer>
-    <p class="label">Open to work</p>
-    <p>Available immediately for remote roles, or on-site in La Paz / El Alto. Comfortable overlapping with US time zones — Bolivia sits within an hour of US Eastern.</p>
-    <div class="contact">
-      <span>email</span>yhonnyyapu@gmail.com
-      <span>phone / WhatsApp</span>+591 611 39545
+  <section id="formacion">
+    <div class="section-head">
+      <h2 class="mb-6" data-es="Formación y certificaciones" data-en="Education and certification">Formación y certificaciones</h2>
+    </div>
+    <div class="rows">
+      <div class="row"><dt data-es="Ingeniería de Sistemas" data-en="Systems Engineering">Ingeniería de Sistemas</dt><dd>Universidad Pública de El Alto — plan de estudios y tesis aprobados; acto de colación pendiente.</dd></div>
+      <div class="row"><dt data-es="Técnico Superior" data-en="Higher Technical Degree">Técnico Superior</dt><dd>Análisis de Sistemas, Universidad Pública de El Alto, 2018.</dd></div>
+      <div class="row"><dt data-es="Certificados" data-en="Certificates">Certificados</dt><dd>Claude Code (15 h, 2026) · Angular (35.5 h, 2019) · Node.js (29 h, 2026) · React (46 h, 2026) · Python (36.5 h, 2026) · DevOps con Docker y CI/CD (10 h, 2022) · Scrum Master y Product Owner (18 h, 2026). Todos Udemy, verificables por número de certificado.</dd></div>
+      <div class="row"><dt data-es="En curso" data-en="In progress">En curso</dt><dd>QA Automation con Playwright y TypeScript — E2E, API y pruebas móviles.</dd></div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="card border-0 p-0 text-center bg-transparent">
+      <h2 class="mb-4" data-es="Hablemos" data-en="Let's talk">Hablemos</h2>
+      <p class="mb-10"
+        data-es="Disponible inmediatamente para roles remotos, o presencial en La Paz / El Alto. Cómodo superponiendo husos con EE. UU. (Bolivia está a una hora del US Eastern)."
+        data-en="Available immediately for remote roles, or on-site in La Paz / El Alto. Comfortable overlapping with US time zones — Bolivia sits within an hour of US Eastern."
+      >Disponible inmediatamente para roles remotos, o presencial en La Paz / El Alto. Cómodo superponiendo husos con EE. UU. (Bolivia está a una hora del US Eastern).</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="cv/CV_ES.pdf" class="btn btn-primary" data-es="Descargar CV (ES)" data-en="Download CV (ES)">Descargar CV (ES)</a>
+        <a href="mailto:yhonnyyapu@gmail.com" class="btn btn-outline" data-es="Escribir por email" data-en="Email me">Escribir por email</a>
+        <a href="https://wa.me/59161139545" target="_blank" class="btn btn-outline" data-es="WhatsApp" data-en="WhatsApp">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-24">
+    <p class="label text-xs" data-es="Abierto a trabajar" data-en="Open to work">Abierto a trabajar</p>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs font-mono text-ink-soft">
+      <div>
+        <span data-es="email" data-en="email">email</span>yhonnyyapu@gmail.com
+      </div>
+      <div>
+        <span data-es="teléfono / WhatsApp" data-en="phone / WhatsApp">teléfono / WhatsApp</span>+591 611 39545
+      </div>
     </div>
   </footer>
 </div>
+
+<script>
+  const STORAGE_KEY = 'fp_lang';
+  const btn = document.getElementById('langBtn');
+  const html = document.documentElement;
+  const navLinks = document.querySelectorAll('.nav a');
+
+  function setLang(lang, persist = true){
+    html.setAttribute('data-lang', lang);
+    html.setAttribute('lang', lang === 'en' ? 'en' : 'es');
+    btn.setAttribute('data-active', lang);
+    document.querySelectorAll('[data-es]').forEach(el => {
+      const esText = el.getAttribute('data-es');
+      const enText = el.getAttribute('data-en');
+      if (esText !== null && enText !== null) {
+        el.textContent = lang === 'en' ? enText : esText;
+      }
+    });
+    const cvBtn = document.getElementById('cvBtn');
+    if (cvBtn) {
+      cvBtn.href = lang === 'en' ? 'cv/CV_EN_Angular.pdf' : 'cv/CV_ES.pdf';
+    }
+    updateNavActive();
+    if(persist) localStorage.setItem(STORAGE_KEY, lang);
+  }
+
+  function toggleLang(){
+    const current = html.getAttribute('data-lang');
+    setLang(current === 'es' ? 'en' : 'es');
+  }
+
+  function updateNavActive(){
+    const sections = ['tutator','proyectos','cv','stack','formacion','contacto'];
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if(el){
+        const rect = el.getBoundingClientRect();
+        if(rect.top <= 140 && rect.bottom >= 140){
+          current = id;
+        }
+      }
+    });
+    navLinks.forEach(a => {
+      const href = a.getAttribute('href');
+      if(href === '#'+current){
+        a.classList.add('active');
+      } else {
+        a.classList.remove('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateNavActive);
+
+  const saved = localStorage.getItem(STORAGE_KEY);
+  setLang(saved === 'en' ? 'en' : 'es', false);
+</script>
 
 </body>
 </html>
